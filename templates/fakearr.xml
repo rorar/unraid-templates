@@ -10,7 +10,7 @@
   <Privileged>false</Privileged>
   <GitHub>https://github.com/elfhosted/fakearr</GitHub>
   <ReadMe>https://github.com/elfhosted/fakearr/blob/main/README.md</ReadMe>
-  <Support>https://github.com/elfhosted/fakearr/issues</Support>
+  <Support>https://github.com/rorar/fakearr-docker/issues</Support>
   <Project>https://github.com/elfhosted/fakearr</Project>
   <Overview>FakeArr is a Newznab indexer API that returns "fake" NZB results resolved through an EasyNews Stremio addon (EasyNews+ by Sleeyax or EasyNews++ by panteLx). It is designed for use with Debridav, Radarr, Sonarr, and Prowlarr.&#13;&#13;There is no web UI. Add http://[IP]:[PORT:5001]/api to Prowlarr as a Newznab indexer; FakeArr does not validate the API key, so any value (for example "fakearr") can be used.&#13;&#13;Generated NZB links use FAKEARR_BASE_URL, which must be reachable from Radarr/Sonarr/Prowlarr.&#13;&#13;Documentation and environment variable reference: https://github.com/elfhosted/fakearr</Overview>
   <WebUI></WebUI>
