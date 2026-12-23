@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>fakearr</Name>
+  <Beta>false</Beta>
+  <Category>Downloaders: Network:Other Tools: Status:Stable</Category>
+  <Repository>ghcr.io/elfhosted/fakearr:rolling</Repository>
+  <Registry>https://github.com/elfhosted/fakearr/pkgs/container/fakearr</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <GitHub>https://github.com/elfhosted/fakearr</GitHub>
+  <ReadMe>https://github.com/elfhosted/fakearr/blob/main/README.md</ReadMe>
+  <Support>https://github.com/elfhosted/fakearr/issues</Support>
+  <Project>https://github.com/elfhosted/fakearr</Project>
+  <Overview>FakeArr is a Newznab indexer API that returns "fake" NZB results resolved through an EasyNews Stremio addon (EasyNews+ by Sleeyax or EasyNews++ by panteLx). It is designed for use with Debridav, Radarr, Sonarr, and Prowlarr.&#13;&#13;There is no web UI. Add http://[IP]:[PORT:5001]/api to Prowlarr as a Newznab indexer; FakeArr does not validate the API key, so any value (for example "fakearr") can be used.&#13;&#13;Generated NZB links use FAKEARR_BASE_URL, which must be reachable from Radarr/Sonarr/Prowlarr.&#13;&#13;Documentation and environment variable reference: https://github.com/elfhosted/fakearr</Overview>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/fakearr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/fakearr-logo.png</Icon>
+  <Date>2026-12-23</Date>
+  <Changes>https://github.com/elfhosted/fakearr/commits/main</Changes>
+  <Requires>A valid EasyNews account and an EasyNews Stremio addon URL are required. For EasyNews++ (panteLx) use https://en.pantelx.com without a trailing slash; for EasyNews+ (Sleeyax) use your EasyNews+ addon URL. FAKEARR_BASE_URL must be reachable from your *arr containers: use http://fakearr:5001 when they share a custom Docker network, or http://&lt;unraid-ip&gt;:5001 otherwise. No persistent volume is required; generated fake NZB files are stored in /tmp/nzb_files inside the container.</Requires>
+
+  <!-- Port Mapping -->
+  <Config Name="Port: API" Target="5001" Default="5001" Mode="tcp" Description="HTTP port for the FakeArr Newznab API." Type="Port" Display="always" Required="true" Mask="false">5001</Config>
+
+  <!-- Separator: General Configuration -->
+  <Config Name="--- General Configuration ---" Target="" Default="" Mode="" Description="Core FakeArr and EasyNews settings." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_VERSION" Target="EASYNEWS_VERSION" Default="plusplus" Mode="" Description="EasyNews addon type: 'plus' (Sleeyax) or 'plusplus' (panteLx)." Type="Variable" Display="always" Required="true" Mask="false">plusplus</Config>
+  <Config Name="Variable: EASYNEWS_ADDON_URL" Target="EASYNEWS_ADDON_URL" Default="https://en.pantelx.com" Mode="" Description="Base URL of the Stremio EasyNews addon. For plusplus: https://en.pantelx.com (no trailing slash). For plus: your EasyNews+ addon URL (for example https://easynewsplus.elfhosted.com)." Type="Variable" Display="always" Required="true" Mask="false">https://en.pantelx.com</Config>
+  <Config Name="Variable: EASYNEWS_USERNAME" Target="EASYNEWS_USERNAME" Default="" Mode="" Description="Your EasyNews account username." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_PASSWORD" Target="EASYNEWS_PASSWORD" Default="" Mode="" Description="Your EasyNews account password." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Variable: FAKEARR_BASE_URL" Target="FAKEARR_BASE_URL" Default="http://fakearr:5001" Mode="" Description="Base URL used in generated NZB links. Must be reachable from Radarr/Sonarr/Prowlarr: use http://fakearr:5001 when all containers share a custom Docker network, or http://&lt;unraid-ip&gt;:5001." Type="Variable" Display="always" Required="true" Mask="false">http://fakearr:5001</Config>
+
+  <!-- Separator: System (Advanced) -->
+  <Config Name="--- System (Advanced) ---" Target="" Default="" Mode="" Description="Optional container system settings." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Variable: TZ" Target="TZ" Default="Europe/Berlin" Mode="" Description="Timezone for container log timestamps. See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List" Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Berlin</Config>
+
+  <!-- Separator: EasyNews+ (Sleeyax) -->
+  <Config Name="--- EasyNews+ (Sleeyax) ---" Target="" Default="" Mode="" Description="Used only when EASYNEWS_VERSION=plus." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_SORT1" Target="EASYNEWS_SORT1" Default="Size" Mode="" Description="Primary sort field (Size, Relevance, Extension, Expire, Date &amp; Time, Filename, Subject, From, Group, Header, TPN, Set, Video Codec, Audio Codec, Image Size, A/V Length, Bitrate, Sample Rate, Frames Per Sec, Day)." Type="Variable" Display="advanced" Required="false" Mask="false">Size</Config>
+  <Config Name="Variable: EASYNEWS_SORT1_DIR" Target="EASYNEWS_SORT1_DIR" Default="Descending" Mode="" Description="Primary sort direction (Ascending or Descending)." Type="Variable" Display="advanced" Required="false" Mask="false">Descending</Config>
+  <Config Name="Variable: EASYNEWS_SORT2" Target="EASYNEWS_SORT2" Default="Relevance" Mode="" Description="Secondary sort field." Type="Variable" Display="advanced" Required="false" Mask="false">Relevance</Config>
+  <Config Name="Variable: EASYNEWS_SORT2_DIR" Target="EASYNEWS_SORT2_DIR" Default="Descending" Mode="" Description="Secondary sort direction (Ascending or Descending)." Type="Variable" Display="advanced" Required="false" Mask="false">Descending</Config>
+  <Config Name="Variable: EASYNEWS_SORT3" Target="EASYNEWS_SORT3" Default="Date &amp; Time" Mode="" Description="Tertiary sort field." Type="Variable" Display="advanced" Required="false" Mask="false">Date &amp; Time</Config>
+  <Config Name="Variable: EASYNEWS_SORT3_DIR" Target="EASYNEWS_SORT3_DIR" Default="Descending" Mode="" Description="Tertiary sort direction (Ascending or Descending)." Type="Variable" Display="advanced" Required="false" Mask="false">Descending</Config>
+
+  <!-- Separator: EasyNews++ (panteLx) -->
+  <Config Name="--- EasyNews++ (panteLx) ---" Target="" Default="" Mode="" Description="Used only when EASYNEWS_VERSION=plusplus." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_UI_LANGUAGE" Target="EASYNEWS_UI_LANGUAGE" Default="eng" Mode="" Description="Interface language (eng, ger, spa, fre, ita, jpn, por, rus, kor, chi, dut, rum, bul)." Type="Variable" Display="advanced" Required="false" Mask="false">eng</Config>
+  <Config Name="Variable: EASYNEWS_STRICT_TITLE_MATCHING" Target="EASYNEWS_STRICT_TITLE_MATCHING" Default="on" Mode="" Description="Enable strict title matching (on or off)." Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
+  <Config Name="Variable: EASYNEWS_PREFERRED_LANGUAGE" Target="EASYNEWS_PREFERRED_LANGUAGE" Default="" Mode="" Description="Preferred audio language(s), comma-separated (e.g. eng,ger). Leave blank to include all languages." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_SORTING_PREFERENCE" Target="EASYNEWS_SORTING_PREFERENCE" Default="quality_first" Mode="" Description="Sorting preference: quality_first, language_first, size_first, or date_first. Leave blank to use the addon default." Type="Variable" Display="advanced" Required="false" Mask="false">quality_first</Config>
+  <Config Name="Variable: EASYNEWS_SHOW_QUALITIES" Target="EASYNEWS_SHOW_QUALITIES" Default="4k,1080p,720p,480p" Mode="" Description="Comma-separated qualities to include, e.g. 4k,1080p,720p,480p. Leave blank to use the addon default." Type="Variable" Display="advanced" Required="false" Mask="false">4k,1080p,720p,480p</Config>
+  <Config Name="Variable: EASYNEWS_MAX_RESULTS_PER_QUALITY" Target="EASYNEWS_MAX_RESULTS_PER_QUALITY" Default="" Mode="" Description="Maximum results per quality (0 = unlimited). Leave blank to use the addon default." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_MAX_FILE_SIZE" Target="EASYNEWS_MAX_FILE_SIZE" Default="" Mode="" Description="Maximum file size in GB (0 = unlimited). Leave blank to use the addon default." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

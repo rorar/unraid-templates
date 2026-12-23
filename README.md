@@ -113,6 +113,29 @@ Matrix (E2EE), Telegram, Discord, Slack, WhatsApp, Email (IMAP/SMTP), Signal, SM
 
 ---
 
+### FakeArr
+
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![GitHub stars](https://img.shields.io/github/stars/elfhosted/fakearr?style=flat)](https://github.com/elfhosted/fakearr/stargazers)
+
+**FakeArr** - Newznab indexer API that returns "fake" NZBs resolved through an EasyNews Stremio addon (EasyNews+ or EasyNews++), designed for Debridav, Radarr, Sonarr, and Prowlarr by [ElfHosted](https://elfhosted.com).
+
+| Template | Description |
+|----------|-------------|
+| `fakearr.xml` | Newznab indexer API for EasyNews+ (Sleeyax) and EasyNews++ (panteLx) |
+
+#### Setup Notes
+
+1. FakeArr has no web UI; add `http://<unraid-ip>:5001/api` in Prowlarr as a Newznab indexer (the API key can be any value, e.g. `fakearr`)
+2. Choose `EASYNEWS_VERSION` (`plus` or `plusplus`), set `EASYNEWS_ADDON_URL` (for EasyNews++ use `https://en.pantelx.com` without a trailing slash), and enter your EasyNews credentials
+3. `FAKEARR_BASE_URL` must be reachable from your *arr containers (for generated NZB downloads): use `http://fakearr:5001` on a shared custom Docker network, or `http://<unraid-ip>:5001` otherwise
+
+#### Documentation
+
+- [GitHub Repository](https://github.com/elfhosted/fakearr)
+
+---
+
 ### WGER (Fitness Tracker)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](https://www.gnu.org/licenses/agpl-3.0)
