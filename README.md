@@ -133,6 +133,7 @@ Matrix (E2EE), Telegram, Discord, Slack, WhatsApp, Email (IMAP/SMTP), Signal, SM
 #### Documentation
 
 - [GitHub Repository](https://github.com/elfhosted/fakearr)
+- [Container Image](https://github.com/rorar/fakearr-docker) (unofficial, daily builds with current security patches)
 
 ---
 

@@ -3,8 +3,8 @@
   <Name>fakearr</Name>
   <Beta>false</Beta>
   <Category>Downloaders: Network:Other Tools: Status:Stable</Category>
-  <Repository>ghcr.io/elfhosted/fakearr:rolling</Repository>
-  <Registry>https://github.com/elfhosted/fakearr/pkgs/container/fakearr</Registry>
+  <Repository>ghcr.io/rorar/fakearr:rolling</Repository>
+  <Registry>https://github.com/rorar/fakearr-docker/pkgs/container/fakearr</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
@@ -34,6 +34,7 @@
   <!-- Separator: System (Advanced) -->
   <Config Name="--- System (Advanced) ---" Target="" Default="" Mode="" Description="Optional container system settings." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Variable: TZ" Target="TZ" Default="Europe/Berlin" Mode="" Description="Timezone for container log timestamps. See: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List" Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Berlin</Config>
+  <Config Name="Variable: FLASK_DEBUG" Target="FLASK_DEBUG" Default="0" Mode="" Description="Werkzeug debugger: 0 = off (default), 1 = on. Turn it on only for troubleshooting in a trusted network, because the debugger can run code in the container." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
 
   <!-- Separator: EasyNews+ (Sleeyax) -->
   <Config Name="--- EasyNews+ (Sleeyax) ---" Target="" Default="" Mode="" Description="Used only when EASYNEWS_VERSION=plus." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
