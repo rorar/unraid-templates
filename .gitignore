@@ -12,3 +12,6 @@ Thumbs.db
 # Local files
 *.local
 *.bak
+
+# Local environment (never commit)
+.env
