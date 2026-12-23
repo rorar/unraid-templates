@@ -28,6 +28,7 @@ Unraid Community Applications Docker templates for self-hosted apps.
 - Escape XML special characters (`&lt;`, `&gt;`, `&amp;`)
 - Required settings use `Display="always"`, optional/advanced settings use `Display="advanced"`
 - Secrets use `Mask="true"`
+- If needed, use user `99:100` (`nobody:users`): add `--user 99:100` to `<ExtraParams>` (see `immich-power-tools.xml`, `logseq-selfhost-sync.xml`) or set `PUID=99` / `PGID=100` env vars where supported (see `photomigrator.xml`, `wger-*.xml`)
 - When adding an app, also add its README section and mention it in `ca_profile.xml`
 - Do not commit cloned upstream application source into this repo
 
