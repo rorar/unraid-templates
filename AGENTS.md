@@ -8,7 +8,8 @@ Unraid Community Applications Docker templates for self-hosted apps.
 - `templates/docker_icons/` — local template icons
 - `README.md` — one section per app with template table, setup notes, and links
 - `ca_profile.xml` — Community Applications profile text
-- `scripts/` — helper to test a template without Unraid
+- `scripts/template_to_docker_run.py` — helper to test a template without Unraid
+- `scripts/start-rocm-older-amd.sh` — runs inside the container of `immich-machine-learning-rocm`. Installed containers download it from `main`, so do not move or rename it.
 - `.env` — local environment values (gitignored, never commit or push)
 - `.env.example` — documented template for `.env` with placeholders and comments
 

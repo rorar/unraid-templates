@@ -8,17 +8,22 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/immich-app/immich/issues</Support>
   <Project>https://immich.app</Project>
-  <Overview>Immich Machine Learning service with AMD ROCm GPU acceleration.&#13;&#13;Requires an AMD GPU of the RDNA 2 generation or newer (such as RX 6800, RX 7000 or RX 9000) with the amdgpu kernel driver. Older cards such as Polaris, Vega and RX 5000 do not work with this image alone. Use the CPU template, or add the missing libraries (tested with RX 5600 XT): https://rorar.github.io/immich-unraid-manual/rocm-older-amd-cards/&#13;&#13;Disk space: this image needs about 25 GB, and Immich recommends 35 GB of free space. The default Unraid Docker image of 20 GB is too small. ROCm driver/kernel pairing matters &#x2013; check compatibility.&#13;&#13;Handles face recognition, CLIP-based image search, and OCR using GPU-accelerated inference.&#13;&#13;Must be on the same Docker network as the Immich server.</Overview>
+  <Overview>Immich Machine Learning service with AMD ROCm GPU acceleration.&#13;&#13;Requires an AMD GPU of the RDNA 2 generation or newer (such as RX 6800, RX 7000 or RX 9000) with the amdgpu kernel driver. Older cards such as Polaris, Vega and RX 5000 do not work with this image alone. Set ROCM_OLDER_CARD to true to add the missing libraries (tested with RX 5600 XT), or use the CPU template. Details: https://rorar.github.io/immich-unraid-manual/rocm-older-amd-cards/&#13;&#13;Disk space: this image needs about 25 GB, and Immich recommends 35 GB of free space. The default Unraid Docker image of 20 GB is too small. ROCm driver/kernel pairing matters &#x2013; check compatibility.&#13;&#13;Handles face recognition, CLIP-based image search, and OCR using GPU-accelerated inference.&#13;&#13;Must be on the same Docker network as the Immich server.</Overview>
   <Category>MediaApp:Photos AI: Status:Stable</Category>
   <WebUI></WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/immich-machine-learning-rocm.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/immich-ml-logo.png</Icon>
-  <ExtraParams>--group-add video</ExtraParams>
-  <Requires>Requires AMD GPU (RDNA 2 or newer, older cards need extra libraries) with amdgpu driver and /dev/dri + /dev/kfd available.&#13;If /dev/dri is missing, ensure the GPU kernel module is loaded (modprobe amdgpu).&#13;AMD users may need the RadeonTOP plugin to enable /dev/dri.&#13;&#13;Must be on the same Docker network as the immich-server container.&#13;&#13;Full setup guide: https://rorar.github.io/immich-unraid-manual/</Requires>
+  <!-- PostArgs replaces the start command of the image. With "Use Tailscale", Unraid appends PostArgs to
+       the start command from ORG_CMD instead. The empty ORG_CMD makes both cases work the same way. -->
+  <ExtraParams>--group-add video -e ORG_CMD=</ExtraParams>
+  <PostArgs>bash -c 'S=/cache/rocm-extra/start.sh &amp;&amp; test "$ROCM_OLDER_CARD" = true &amp;&amp; (test -s $S || curl -fsSL --remove-on-error --create-dirs -o $S https://raw.githubusercontent.com/rorar/unraid-templates/main/scripts/start-rocm-older-amd.sh) &amp;&amp; exec bash $S || exec python -m immich_ml'</PostArgs>
+  <Requires>Requires AMD GPU (RDNA 2 or newer, older cards with ROCM_OLDER_CARD) with amdgpu driver and /dev/dri + /dev/kfd available.&#13;If /dev/dri is missing, ensure the GPU kernel module is loaded (modprobe amdgpu).&#13;AMD users may need the RadeonTOP plugin to enable /dev/dri.&#13;&#13;Must be on the same Docker network as the immich-server container.&#13;&#13;Full setup guide: https://rorar.github.io/immich-unraid-manual/</Requires>
 
   <!-- GPU Devices -->
   <Config Name="Device: KFD" Target="/dev/kfd" Default="/dev/kfd" Mode="" Description="AMD Kernel Fusion Driver. Required for ROCm." Type="Device" Display="always" Required="true" Mask="false">/dev/kfd</Config>
   <Config Name="Device: DRI" Target="/dev/dri" Default="/dev/dri" Mode="" Description="AMD GPU render device." Type="Device" Display="always" Required="true" Mask="false">/dev/dri</Config>
+
+  <Config Name="ROCM_OLDER_CARD" Target="ROCM_OLDER_CARD" Default="false|true" Mode="" Description="Set to true for AMD cards from before RDNA 2, for example RX 5600 XT. The first start then downloads a script from the template repository and source code from AMD, and builds the missing libraries for your card. This takes about 5 to 10 minutes. The result is stored in the model cache." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
 
   <!-- Volume -->
   <Config Name="Path: Model Cache" Target="/cache" Default="/mnt/user/appdata/immich/model-cache/" Mode="rw" Description="ML model cache directory. Models are downloaded on first use (several GB)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/immich/model-cache/</Config>
