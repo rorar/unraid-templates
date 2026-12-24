@@ -13,8 +13,9 @@
   <WebUI></WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/immich-machine-learning-rocm.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/immich-ml-logo.png</Icon>
-  <ExtraParams>--group-add video</ExtraParams>
-  <!-- Runs in the container instead of the normal start command. Has no effect if "Use Tailscale" is on, because Unraid then appends this text to the normal command. -->
+  <!-- PostArgs replaces the start command of the image. With "Use Tailscale", Unraid appends PostArgs to
+       the start command from ORG_CMD instead. The empty ORG_CMD makes both cases work the same way. -->
+  <ExtraParams>--group-add video -e ORG_CMD=</ExtraParams>
   <PostArgs>bash -c 'S=/cache/rocm-extra/start.sh &amp;&amp; test "$ROCM_OLDER_CARD" = true &amp;&amp; (test -s $S || curl -fsSL --remove-on-error --create-dirs -o $S https://raw.githubusercontent.com/rorar/unraid-templates/main/scripts/start-rocm-older-amd.sh) &amp;&amp; exec bash $S || exec python -m immich_ml'</PostArgs>
   <Requires>Requires AMD GPU (RDNA 2 or newer, older cards with ROCM_OLDER_CARD) with amdgpu driver and /dev/dri + /dev/kfd available.&#13;If /dev/dri is missing, ensure the GPU kernel module is loaded (modprobe amdgpu).&#13;AMD users may need the RadeonTOP plugin to enable /dev/dri.&#13;&#13;Must be on the same Docker network as the immich-server container.&#13;&#13;Full setup guide: https://rorar.github.io/immich-unraid-manual/</Requires>
 
