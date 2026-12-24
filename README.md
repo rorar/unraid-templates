@@ -24,10 +24,10 @@ Docker container templates for [Unraid Community Applications](https://ca.unraid
 | `immich-server-nvenc.xml` | Server with NVIDIA NVENC transcoding |
 | `immich-machine-learning.xml` | Machine learning service (CPU) |
 | `immich-machine-learning-cuda.xml` | ML with NVIDIA CUDA |
-| `immich-machine-learning-rocm.xml` | ML with AMD ROCm |
+| `immich-machine-learning-rocm.xml` | ML with AMD ROCm (RDNA 2 or newer, older cards with extra libraries) |
 | `immich-machine-learning-openvino.xml` | ML with Intel OpenVINO |
-| `immich-vectorchord-db.xml` | PostgreSQL 18 with VectorChord + pgvector |
-| `immich-postgres-official.xml` | Official Immich PostgreSQL image |
+| `immich-postgres-official.xml` | Official Immich PostgreSQL 19 image (recommended) |
+| `immich-vectorchord-db.xml` | Deprecated: PostgreSQL 18 with VectorChord, for existing installations |
 | `immich-valkey.xml` | Valkey (Redis-compatible) cache |
 | `immich-power-tools.xml` | Advanced library management UI |
 

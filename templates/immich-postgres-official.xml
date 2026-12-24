@@ -1,14 +1,14 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>immich-vectorchord-db-official</Name>
-  <Repository>ghcr.io/immich-app/postgres:18-vectorchord0.5.3-pgvector0.8.1</Repository>
+  <Repository>ghcr.io/immich-app/postgres:19-vectorchord1.5.0</Repository>
   <Registry>https://github.com/immich-app/base-images/pkgs/container/postgres</Registry>
   <Network>immich_internal</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://github.com/immich-app/immich/issues</Support>
   <Project>https://immich.app</Project>
-  <Overview>Official Immich PostgreSQL 18 with VectorChord 0.5.3 and pgvector 0.8.1.&#13;&#13;This is the official database image from the Immich team with a built-in optimized PostgreSQL configuration (512MB shared_buffers, SSD/HDD auto-tuning, WAL compression). No manual tuning via Post Arguments needed.&#13;&#13;SSD vs HDD: Set the DB_STORAGE_TYPE variable to HDD if your database is not on an SSD. Defaults to SSD.&#13;&#13;VectorChord is the successor to pgvecto.rs and uses RaBitQ compression for efficient vector search. Immich uses these extensions for face recognition (face_index) and CLIP-based image search (clip_index).&#13;&#13;Watch the Immich base-images repo for updates:&#13;Version matrix: https://github.com/immich-app/base-images/blob/main/postgres/versions.yaml&#13;SSD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.ssd.conf&#13;HDD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.hdd.conf</Overview>
+  <Overview>Official Immich PostgreSQL 19 with VectorChord 1.5.0 and pgvector 0.8.7. This is the version that Immich v4 recommends.&#13;&#13;For new installations only: this image does not start on a PostgreSQL 18 folder. To upgrade an existing database, follow the setup guide: https://rorar.github.io/immich-unraid-manual/upgrade-to-immich-v4/&#13;&#13;This is the official database image from the Immich team with a built-in optimized PostgreSQL configuration (512MB shared_buffers, SSD/HDD auto-tuning, WAL compression). No manual tuning via Post Arguments needed.&#13;&#13;SSD vs HDD: Set the DB_STORAGE_TYPE variable to HDD if your database is not on an SSD. Defaults to SSD.&#13;&#13;VectorChord is the successor to pgvecto.rs and uses RaBitQ compression for efficient vector search. Immich uses these extensions for face recognition (face_index) and CLIP-based image search (clip_index).&#13;&#13;Watch the Immich base-images repo for updates:&#13;Version matrix: https://github.com/immich-app/base-images/blob/main/postgres/versions.yaml&#13;SSD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.ssd.conf&#13;HDD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.hdd.conf</Overview>
   <Category>Tools: Status:Stable</Category>
   <WebUI></WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/immich-postgres-official.xml</TemplateURL>
@@ -23,11 +23,8 @@
   <Config Name="POSTGRES_DB" Target="POSTGRES_DB" Default="immich" Mode="" Description="Database name" Type="Variable" Display="always" Required="true" Mask="false">immich</Config>
   <Config Name="POSTGRES_INITDB_ARGS" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Mode="" Description="Arguments for initdb. --data-checksums enables checksums for data integrity." Type="Variable" Display="advanced" Required="false" Mask="false">--data-checksums</Config>
 
-  <!-- Port -->
-  <Config Name="Port: PostgreSQL" Target="5432" Default="5432" Mode="tcp" Description="PostgreSQL database port (5432)" Type="Port" Display="always" Required="true" Mask="false">5432</Config>
-
   <!-- Volume -->
-  <Config Name="Path: DB Data" Target="/var/lib/postgresql" Default="/mnt/user/appdata/immich-vectorchord-db/" Mode="rw" Description="Persistent database data directory. PG 18+ stores data in a version-specific subdirectory (18/docker). Must be on locally attached storage (SSD/NVMe), not a remote filesystem." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/immich-vectorchord-db/</Config>
+  <Config Name="Path: DB Data" Target="/var/lib/postgresql" Default="/mnt/cache/appdata/immich-vectorchord-db/" Mode="rw" Description="Persistent database folder. Use the direct path of an SSD/NVMe pool, such as /mnt/cache/appdata/... If your pool has a different name, replace cache with that name. The database does not start on /mnt/user/... paths, because it rejects the Unraid user share file system. PostgreSQL stores its data in a subfolder per version (19/docker)." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/immich-vectorchord-db/</Config>
 
   <!-- Separator: Storage Tuning -->
   <Config Name="--- Storage Tuning ---" Target="" Default="" Mode="" Description="Built-in PostgreSQL tuning. The official Immich image auto-configures based on storage type." Type="Variable" Display="always" Required="false" Mask="false"></Config>
