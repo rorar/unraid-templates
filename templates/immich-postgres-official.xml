@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>immich-vectorchord-db-official</Name>
+  <Name>immich-vectorchord-db</Name>
   <Repository>ghcr.io/immich-app/postgres:19-vectorchord1.5.0</Repository>
   <Registry>https://github.com/immich-app/base-images/pkgs/container/postgres</Registry>
   <Network>immich_internal</Network>
@@ -8,13 +8,13 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/immich-app/immich/issues</Support>
   <Project>https://immich.app</Project>
-  <Overview>Official Immich PostgreSQL 19 with VectorChord 1.5.0 and pgvector 0.8.7. This is the version that Immich v4 recommends.&#13;&#13;For new installations only: this image does not start on a PostgreSQL 18 folder. To upgrade an existing database, follow the setup guide: https://rorar.github.io/immich-unraid-manual/upgrade-to-immich-v4/&#13;&#13;This is the official database image from the Immich team with a built-in optimized PostgreSQL configuration (512MB shared_buffers, SSD/HDD auto-tuning, WAL compression). No manual tuning via Post Arguments needed.&#13;&#13;SSD vs HDD: Set the DB_STORAGE_TYPE variable to HDD if your database is not on an SSD. Defaults to SSD.&#13;&#13;VectorChord is the successor to pgvecto.rs and uses RaBitQ compression for efficient vector search. Immich uses these extensions for face recognition (face_index) and CLIP-based image search (clip_index).&#13;&#13;Watch the Immich base-images repo for updates:&#13;Version matrix: https://github.com/immich-app/base-images/blob/main/postgres/versions.yaml&#13;SSD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.ssd.conf&#13;HDD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.hdd.conf</Overview>
+  <Overview>Official Immich PostgreSQL 19 with VectorChord 1.5.0 and pgvector 0.8.7. This is the version that Immich v4 recommends.&#13;&#13;Keep the name immich-vectorchord-db, because the Immich server and Immich Power Tools look up the database by this name.&#13;&#13;For new installations only: this image does not start on a PostgreSQL 18 folder. To upgrade an existing database, follow the setup guide: https://rorar.github.io/immich-unraid-manual/upgrade-to-immich-v4/&#13;&#13;This is the official database image from the Immich team with a built-in optimized PostgreSQL configuration (512MB shared_buffers, SSD/HDD auto-tuning, WAL compression). No manual tuning via Post Arguments needed.&#13;&#13;SSD vs HDD: Set the DB_STORAGE_TYPE variable to HDD if your database is not on an SSD. Defaults to SSD.&#13;&#13;VectorChord is the successor to pgvecto.rs and uses RaBitQ compression for efficient vector search. Immich uses these extensions for face recognition (face_index) and CLIP-based image search (clip_index).&#13;&#13;Watch the Immich base-images repo for updates:&#13;Version matrix: https://github.com/immich-app/base-images/blob/main/postgres/versions.yaml&#13;SSD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.ssd.conf&#13;HDD config: https://github.com/immich-app/base-images/blob/main/postgres/postgresql.hdd.conf</Overview>
   <Category>Tools: Status:Stable</Category>
   <WebUI></WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/immich-postgres-official.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/vectorchord-logo.png</Icon>
   <ExtraParams>--shm-size=128m --health-cmd="pg_isready -U postgres" --health-interval=10s --health-retries=5 --health-start-period=30s --health-timeout=5s</ExtraParams>
-  <Requires>Database files must reside on locally attached storage (SSD/NVMe), not on a remote-mounted filesystem (e.g. NFS/SMB from another machine). Used as the database backend for Immich.&#13;&#13;Full setup guide: https://rorar.github.io/immich-unraid-manual/</Requires>
+  <Requires>The database folder must be on an SSD/NVMe pool of this server, with a direct path such as /mnt/cache/appdata/... It does not start on /mnt/user/... paths or on network storage (NFS/SMB).&#13;&#13;Needs the Docker network immich_internal, which you create before the installation.&#13;&#13;Used as the database backend for Immich.&#13;&#13;Setup guide for this container: https://rorar.github.io/immich-unraid-manual/setup-postgresql/</Requires>
 
   <!-- Separator: Database -->
   <Config Name="--- Database ---" Target="" Default="" Mode="" Description="Core PostgreSQL settings for Immich." Type="Variable" Display="always" Required="false" Mask="false"></Config>
