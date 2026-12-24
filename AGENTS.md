@@ -8,6 +8,7 @@ Unraid Community Applications Docker templates for self-hosted apps.
 - `templates/docker_icons/` — local template icons
 - `README.md` — one section per app with template table, setup notes, and links
 - `ca_profile.xml` — Community Applications profile text
+- `scripts/` — helper to test a template without Unraid
 - `.env` — local environment values (gitignored, never commit or push)
 - `.env.example` — documented template for `.env` with placeholders and comments
 
@@ -39,6 +40,18 @@ xmllint --noout templates/*.xml
 ```
 
 CI (`.github/workflows/lint.yml`) runs the same check for `templates/*.xml`.
+
+## Testing without Unraid
+
+`scripts/template_to_docker_run.py` converts a template into a `docker run` command. It places all host paths below a test folder, and it only prints the command:
+
+```bash
+docker network create test
+scripts/template_to_docker_run.py templates/immich-valkey.xml --root /tmp/test --network test | bash
+docker ps --filter name=test-   # the container must become "healthy"
+```
+
+Run it with `--help` for ports, variables and names. The helpers that test an Immich upgrade and the video codecs of a GPU are in the guide repository: https://github.com/rorar/immich-unraid-manual/blob/main/scripts/README.md
 
 ## Testing on Unraid
 
