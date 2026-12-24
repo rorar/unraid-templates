@@ -25,9 +25,6 @@
   <Config Name="POSTGRES_DB" Target="POSTGRES_DB" Default="immich" Mode="" Description="Database name" Type="Variable" Display="always" Required="true" Mask="false">immich</Config>
   <Config Name="POSTGRES_INITDB_ARGS" Target="POSTGRES_INITDB_ARGS" Default="--data-checksums" Mode="" Description="Arguments for initdb. --data-checksums enables checksums for data integrity." Type="Variable" Display="advanced" Required="false" Mask="false">--data-checksums</Config>
 
-  <!-- Port -->
-  <Config Name="Port: PostgreSQL" Target="5432" Default="5432" Mode="tcp" Description="PostgreSQL database port (5432)" Type="Port" Display="always" Required="true" Mask="false">5432</Config>
-
   <!-- Volume -->
   <Config Name="Path: DB Data" Target="/var/lib/postgresql" Default="/mnt/user/appdata/immich-vectorchord-db/" Mode="rw" Description="Persistent database data directory. PG 18+ stores data in a version-specific subdirectory (18/docker). Must be on locally attached storage (SSD/NVMe), not a remote filesystem." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/immich-vectorchord-db/</Config>
 
