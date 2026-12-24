@@ -8,13 +8,13 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/immich-app/immich/issues</Support>
   <Project>https://immich.app</Project>
-  <Overview>Immich Machine Learning service with AMD ROCm GPU acceleration.&#13;&#13;Requires an AMD GPU of the RDNA 2 generation or newer (such as RX 6800, RX 7000 or RX 9000) with the amdgpu kernel driver. Older cards such as Polaris, Vega and RX 5000 do not work with this image. Use the CPU template for them.&#13;&#13;Disk space: this image needs about 25 GB, and Immich recommends 35 GB of free space. The default Unraid Docker image of 20 GB is too small. ROCm driver/kernel pairing matters &#x2013; check compatibility.&#13;&#13;Handles face recognition, CLIP-based image search, and OCR using GPU-accelerated inference.&#13;&#13;Must be on the same Docker network as the Immich server.</Overview>
+  <Overview>Immich Machine Learning service with AMD ROCm GPU acceleration.&#13;&#13;Requires an AMD GPU of the RDNA 2 generation or newer (such as RX 6800, RX 7000 or RX 9000) with the amdgpu kernel driver. Older cards such as Polaris, Vega and RX 5000 do not work with this image alone. Use the CPU template, or add the missing libraries (tested with RX 5600 XT): https://rorar.github.io/immich-unraid-manual/rocm-older-amd-cards/&#13;&#13;Disk space: this image needs about 25 GB, and Immich recommends 35 GB of free space. The default Unraid Docker image of 20 GB is too small. ROCm driver/kernel pairing matters &#x2013; check compatibility.&#13;&#13;Handles face recognition, CLIP-based image search, and OCR using GPU-accelerated inference.&#13;&#13;Must be on the same Docker network as the Immich server.</Overview>
   <Category>MediaApp:Photos AI: Status:Stable</Category>
   <WebUI></WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/immich-machine-learning-rocm.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/immich-ml-logo.png</Icon>
   <ExtraParams>--group-add video</ExtraParams>
-  <Requires>Requires AMD GPU (RDNA 2 or newer) with amdgpu driver and /dev/dri + /dev/kfd available.&#13;If /dev/dri is missing, ensure the GPU kernel module is loaded (modprobe amdgpu).&#13;AMD users may need the RadeonTOP plugin to enable /dev/dri.&#13;&#13;Must be on the same Docker network as the immich-server container.&#13;&#13;Full setup guide: https://rorar.github.io/immich-unraid-manual/</Requires>
+  <Requires>Requires AMD GPU (RDNA 2 or newer, older cards need extra libraries) with amdgpu driver and /dev/dri + /dev/kfd available.&#13;If /dev/dri is missing, ensure the GPU kernel module is loaded (modprobe amdgpu).&#13;AMD users may need the RadeonTOP plugin to enable /dev/dri.&#13;&#13;Must be on the same Docker network as the immich-server container.&#13;&#13;Full setup guide: https://rorar.github.io/immich-unraid-manual/</Requires>
 
   <!-- GPU Devices -->
   <Config Name="Device: KFD" Target="/dev/kfd" Default="/dev/kfd" Mode="" Description="AMD Kernel Fusion Driver. Required for ROCm." Type="Device" Display="always" Required="true" Mask="false">/dev/kfd</Config>
