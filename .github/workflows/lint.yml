@@ -6,8 +6,9 @@ on:
     paths:
       - 'templates/*.xml'
   pull_request:
-    paths:
-      - 'templates/*.xml'
+
+permissions:
+  contents: read
 
 jobs:
   validate:

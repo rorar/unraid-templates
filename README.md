@@ -182,6 +182,12 @@ Add this repository manually:
 
 ---
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
+---
+
 ## License
 
 MIT License -- See individual container images for their respective licenses.
