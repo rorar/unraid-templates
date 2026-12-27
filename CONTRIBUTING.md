@@ -39,6 +39,7 @@ For your first pull request, the automatic checks start after the maintainer all
 
 ```bash
 xmllint --noout templates/*.xml
+shellcheck scripts/*.sh   # only if you changed a script
 ```
 
 `scripts/template_to_docker_run.py` tests a template without Unraid. See [AGENTS.md](AGENTS.md#testing-without-unraid).

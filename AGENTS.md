@@ -38,9 +38,10 @@ Unraid Community Applications Docker templates for self-hosted apps.
 
 ```bash
 xmllint --noout templates/*.xml
+shellcheck scripts/*.sh
 ```
 
-CI (`.github/workflows/lint.yml`) runs the same check for `templates/*.xml`.
+CI (`.github/workflows/lint.yml`) runs the same checks. GitHub Actions use a commit hash, with the version as a comment. Dependabot opens pull requests for new versions.
 
 ## Testing without Unraid
 
