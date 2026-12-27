@@ -81,12 +81,13 @@ If a service needs to communicate with or be reachable from containers routed th
 - `gh` CLI is available and authenticated as `$GITHUB_USER`
 - Repository: `$GITHUB_USER/$GITHUB_REPO` (remote `origin` = `$GITHUB_REPO_URL`), default branch `$GITHUB_BRANCH`
 - GitHub Actions:
-  - `.github/workflows/lint.yml` — runs `xmllint` on `templates/*.xml` for pushes/PRs touching templates
+  - `.github/workflows/lint.yml` — runs `xmllint` on `templates/*.xml` for every pull request and for pushes that touch templates
   - `.github/workflows/update-template.yml` — updates a template's `<Repository>` and `<Date>` via `workflow_dispatch` or `repository_dispatch` (`docker-image-published`), then opens a PR
 - `TemplateURL`, `Icon`, and `ca_profile.xml` URLs rely on raw files from `https://raw.githubusercontent.com/$GITHUB_USER/$GITHUB_REPO/$GITHUB_BRANCH/...` — changes are only live after pushing to `$GITHUB_BRANCH`
 - Unraid Community Applications consumes `ca_profile.xml` and the templates on `$GITHUB_BRANCH`
 
 ## Commits
 
-- Commit directly to `main`
+- `main` is protected. Use a branch and a pull request. No approval is needed, but the check `validate` must be green.
+- A merge reaches all users at once, because Unraid loads the templates from `main`
 - Conventional style: `feat: add <app> template`, `fix(<app>): ...`
