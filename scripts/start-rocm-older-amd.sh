@@ -74,6 +74,7 @@ build() (
   sed "s/@GPU_TARGETS@/$chip/" AMDMIGraphX/src/targets/gpu/device/targets.hpp.in >generated/migraphx/gpu/device/targets.hpp
   source=AMDMIGraphX/src
   export chip source
+  # shellcheck disable=SC2016 # The inner shell expands the variables
   find $source/targets/gpu/device -name '*.cpp' -print0 | xargs -0 -P "$jobs" -I{} sh -c '
     amdclang++ -x hip --offload-arch="$chip" -std=c++17 -O3 -DNDEBUG -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -w \
       -Igenerated -I"$source/include" -I"$source/targets/gpu/include" -I"$source/targets/gpu/device/include" \
