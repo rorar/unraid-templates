@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>easynews-indexer</Name>
+  <Beta>false</Beta>
+  <Category>Downloaders: Network:Other Tools: Status:Stable</Category>
+  <Repository>ghcr.io/lystad93/easynews_as_indexer_x:latest</Repository>
+  <Registry>https://github.com/Lystad93/Easynews_as_indexer_x/pkgs/container/easynews_as_indexer_x</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <GitHub>https://github.com/Lystad93/Easynews_as_indexer_x</GitHub>
+  <ReadMe>https://github.com/Lystad93/Easynews_as_indexer_x/blob/main/README.md</ReadMe>
+  <Support>https://github.com/Lystad93/Easynews_as_indexer_x/issues</Support>
+  <Project>https://github.com/Lystad93/Easynews_as_indexer_x</Project>
+  <Overview>Turns the Easynews web search into a Newznab indexer. Prowlarr, Sonarr and Radarr search your Easynews account and send real NZB files to SABnzbd or NZBGet. Video only.&#13;&#13;There is no web UI. Add it in Prowlarr as "Generic Newznab" with the URL http://[IP]:[PORT:8081], your NEWZNAB_APIKEY, and &amp;strict=0 in the field "Additional Parameters". Without &amp;strict=0, episode and season searches in Sonarr miss many releases and sometimes find nothing.&#13;&#13;Limits: The indexer has no RSS feed, so Sonarr and Radarr find a release only when they search for it. The NZB files from Easynews usually contain no PAR2 repair data, so a download with a missing article fails, and Sonarr or Radarr then tries the next release.&#13;&#13;This is an unofficial community project, a fork of Sanket9225/Easynews_as_indexer.</Overview>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/easynews-indexer.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/easynews-indexer-logo.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <Date>2026-12-28</Date>
+  <Changes>https://github.com/Lystad93/Easynews_as_indexer_x/commits/main</Changes>
+  <Requires>An Easynews account, a download client such as SABnzbd, and a Usenet provider in that client. Every Easynews plan includes one (news.easynews.com, port 563).</Requires>
+
+  <!-- Port Mapping -->
+  <Config Name="Port: API" Target="8081" Default="8081" Mode="tcp" Description="HTTP port for the Newznab API." Type="Port" Display="always" Required="true" Mask="false">8081</Config>
+
+  <!-- Separator: Easynews -->
+  <Config Name="--- Easynews ---" Target="" Default="" Mode="" Description="Your Easynews account and the key for Prowlarr." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_USER" Target="EASYNEWS_USER" Default="" Mode="" Description="Your Easynews username." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_PASS" Target="EASYNEWS_PASS" Default="" Mode="" Description="Your Easynews password." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Variable: NEWZNAB_APIKEY" Target="NEWZNAB_APIKEY" Default="" Mode="" Description="A key of your choice, for example 32 random letters and digits. Do not use special characters, because Prowlarr sends the key without encoding it. Enter the same key in Prowlarr." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <!-- Separator: Search (Advanced) -->
+  <Config Name="--- Search (Advanced) ---" Target="" Default="" Mode="" Description="These defaults suit Prowlarr. All settings: https://github.com/Lystad93/Easynews_as_indexer_x/blob/main/.env.example" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Variable: SEARCH_BUDGET_SECONDS" Target="SEARCH_BUDGET_SECONDS" Default="25" Mode="" Description="Time limit for one search. After it, the indexer reports 0 results. The default of the project is 3.3 seconds, which is too short when Easynews answers slowly." Type="Variable" Display="advanced" Required="false" Mask="false">25</Config>
+  <Config Name="Variable: SEARCH_HEDGE_AFTER_SECONDS" Target="SEARCH_HEDGE_AFTER_SECONDS" Default="5" Mode="" Description="Sends a second request to Easynews if there is no answer after this time. A low value sends more requests." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
+  <Config Name="Variable: EASYNEWS_REQUIRE_SUBS" Target="EASYNEWS_REQUIRE_SUBS" Default="" Mode="" Description="Only show releases with one of these subtitle languages, for example ger or ger,eng. This also hides every release without subtitle information from Easynews, and that is most of them. Leave blank to show all." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <!-- Separator: System (Advanced) -->
+  <Config Name="--- System (Advanced) ---" Target="" Default="" Mode="" Description="Privacy and container settings." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Variable: EASYNEWS_INCLUDE_DIRECT_URL" Target="EASYNEWS_INCLUDE_DIRECT_URL" Default="false" Mode="" Description="true adds a direct Easynews download link to every result. The link contains the session ID of your Easynews account, and Prowlarr and Sonarr store it. Keep false." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Variable: EASYNEWS_KEEPALIVE" Target="EASYNEWS_KEEPALIVE" Default="false" Mode="" Description="true sends a request to Easynews about every 45 seconds while idle, to save a moment on the next search." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Variable: PORT" Target="PORT" Default="8081" Mode="" Description="Port inside the container. Change it only if the container shares the network of another container (for example a VPN) and 8081 is taken there." Type="Variable" Display="advanced" Required="false" Mask="false">8081</Config>
+</Container>
