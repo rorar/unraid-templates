@@ -155,6 +155,7 @@ Matrix (E2EE), Telegram, Discord, Slack, WhatsApp, Email (IMAP/SMTP), Signal, SM
 2. In Prowlarr, add the indexer **Generic Newznab** with the URL `http://<unraid-ip>:8081` and your key. Show the advanced settings and enter `&strict=0` in **Additional Parameters**. Without it, episode and season searches in Sonarr miss many releases and sometimes find nothing.
 3. The test button in Prowlarr is green even with a wrong Easynews login. Search for a title to check the login, or look for `Startup login succeeded` in the container log.
 4. If Prowlarr runs inside the network of a VPN container, set **Network Type** to **Container** here too, select the same VPN container, and use `http://localhost:8081`.
+5. Do you use [UmlautAdaptarr](https://github.com/PCJones/UmlautAdaptarr) as an indexer proxy in Prowlarr? Do not give this indexer its tag. UmlautAdaptarr drops the port and always uses HTTPS, so it cannot reach a local indexer.
 
 #### Limits
 
