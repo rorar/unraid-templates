@@ -16,6 +16,7 @@
   <WebUI></WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/fakearr.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rorar/unraid-templates/main/templates/docker_icons/fakearr-logo.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
   <Date>2026-12-23</Date>
   <Changes>https://github.com/elfhosted/fakearr/commits/main</Changes>
   <Requires>A valid EasyNews account and an EasyNews Stremio addon URL are required. For EasyNews++ (panteLx) use https://en.pantelx.com without a trailing slash; for EasyNews+ (Sleeyax) use your EasyNews+ addon URL. FAKEARR_BASE_URL must be reachable from your *arr containers: use http://fakearr:5001 when they share a custom Docker network, or http://&lt;unraid-ip&gt;:5001 otherwise. No persistent volume is required; generated fake NZB files are stored in /tmp/nzb_files inside the container.</Requires>
