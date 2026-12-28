@@ -164,7 +164,8 @@ Matrix (E2EE), Telegram, Discord, Slack, WhatsApp, Email (IMAP/SMTP), Signal, SM
 
 #### Documentation
 
-- [GitHub Repository](https://github.com/Lystad93/Easynews_as_indexer_x)
+- [GitHub Repository](https://github.com/Lystad93/Easynews_as_indexer_x) (the fork that this template uses)
+- [Original project](https://github.com/Sanket9225/Easynews_as_indexer) by Sanket9225
 - [All settings](https://github.com/Lystad93/Easynews_as_indexer_x/blob/main/.env.example)
 
 ---
