@@ -1,7 +1,8 @@
 <CommunityApplications>
   <Profile>
 Docker templates for self-hosted applications: **Immich** (photo and video management),
-**FakeArr** (Newznab EasyNews indexer), **Hermes Agent** (self-improving AI assistant),
+**FakeArr** (EasyNews indexer for DebriDav), **Easynews Indexer** (Easynews indexer for SABnzbd),
+**Hermes Agent** (self-improving AI assistant),
 **Vibe Kanban** (AI-first project management), **PhotoMigrator** (photo service migration),
 and **WGER** (fitness tracker and workout manager).
 

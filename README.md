@@ -137,6 +137,39 @@ Matrix (E2EE), Telegram, Discord, Slack, WhatsApp, Email (IMAP/SMTP), Signal, SM
 
 ---
 
+### Easynews Indexer
+
+[![GitHub stars](https://img.shields.io/github/stars/Lystad93/Easynews_as_indexer_x?style=flat)](https://github.com/Lystad93/Easynews_as_indexer_x/stargazers)
+
+**Easynews Indexer** - Turns the Easynews web search into a Newznab indexer with real NZB files, for Prowlarr, Sonarr and Radarr with SABnzbd or NZBGet. By [Lystad93](https://github.com/Lystad93/Easynews_as_indexer_x), a fork of [Sanket9225/Easynews_as_indexer](https://github.com/Sanket9225/Easynews_as_indexer).
+
+| Template | Description |
+|----------|-------------|
+| `easynews-indexer.xml` | Newznab indexer for an Easynews account (video only) |
+
+> Do you use SABnzbd or NZBGet? Take this template. [FakeArr](#fakearr) returns placeholder NZB files that only DebriDav can use.
+
+#### Setup Notes
+
+1. Enter your Easynews login and choose your own `NEWZNAB_APIKEY` (letters and digits only). There is no web UI.
+2. In Prowlarr, add the indexer **Generic Newznab** with the URL `http://<unraid-ip>:8081` and your key. Show the advanced settings and enter `&strict=0` in **Additional Parameters**. Without it, episode and season searches in Sonarr miss many releases and sometimes find nothing.
+3. The test button in Prowlarr is green even with a wrong Easynews login. Search for a title to check the login, or look for `Startup login succeeded` in the container log.
+4. If Prowlarr runs inside the network of a VPN container, set **Network Type** to **Container** here too, select the same VPN container, and use `http://localhost:8081`.
+5. Do you use [UmlautAdaptarr](https://github.com/PCJones/UmlautAdaptarr) as an indexer proxy in Prowlarr? Do not give this indexer its tag. UmlautAdaptarr drops the port and always uses HTTPS, so it cannot reach a local indexer.
+
+#### Limits
+
+- There is no RSS feed. Sonarr and Radarr find a release when you add a title or start a search, but they do not pick up new episodes on their own. Use a regular Usenet indexer for that, and this one as an addition.
+- NZB files from Easynews usually contain no PAR2 repair data. If a file comes from a larger archive, the first RAR part can be missing. Such a download fails, and Sonarr or Radarr tries the next release.
+
+#### Documentation
+
+- [GitHub Repository](https://github.com/Lystad93/Easynews_as_indexer_x) (the fork that this template uses)
+- [Original project](https://github.com/Sanket9225/Easynews_as_indexer) by Sanket9225
+- [All settings](https://github.com/Lystad93/Easynews_as_indexer_x/blob/main/.env.example)
+
+---
+
 ### WGER (Fitness Tracker)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](https://www.gnu.org/licenses/agpl-3.0)
